@@ -24,6 +24,7 @@
  */
 
 use local_envbar\local\envbarlib;
+
 require_once(dirname(__FILE__) . '/../../config.php');
 require_once($CFG->libdir . '/moodlelib.php');
 

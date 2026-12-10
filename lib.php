@@ -57,8 +57,9 @@ function local_envbar_after_config() {
     if (!PHPUNIT_TEST && !WS_SERVER) {
         try {
             envbarlib::config();
-        } catch (Exception $e) {        // @codingStandardsIgnoreStart
-            // Catch exceptions from stuff not existing during installation process, fail silently.
-        }                               // @codingStandardsIgnoreEnd
+        } catch (Exception $e) {
+            // Envbar configuration may be unavailable during installation.
+            return;
+        }                    // @codingStandardsIgnoreEnd
     }
 }
