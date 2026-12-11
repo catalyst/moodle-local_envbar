@@ -229,7 +229,7 @@ function envbar_close(el) {
 EOD;
         if ($fixed) {
             $html .= <<<EOD
-<div id="envbar_spacer" style="height: 50px;">&nbsp;</div>
+<div id="envbar_spacer" style="height: 50px; flex-shrink: 0;">&nbsp;</div>
 EOD;
         }
 
