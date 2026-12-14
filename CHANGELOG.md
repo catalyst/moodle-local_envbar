@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026062505] - 2026-12-13
+
+### Added
+
+- Declare the `Catalyst core plugins` package in version.php.
+
 ## [2026062504] - 2026-12-11
 
 ### Fixed
