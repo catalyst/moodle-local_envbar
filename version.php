@@ -27,8 +27,9 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2025111802;      // The current plugin version (Date: YYYYMMDDXX).
-$plugin->release   = 2025111802;      // Same as version.
+$plugin->version   = 2025111803;      // The current plugin version (Date: YYYYMMDDXX).
+$plugin->release   = 2025111803;      // Same as version.
+$plugin->package = 'Catalyst core plugins';
 $plugin->requires  = 2024100700;      // Requires Moodle 4.5 or later.
 $plugin->component = 'local_envbar';
 $plugin->maturity  = MATURITY_STABLE;
