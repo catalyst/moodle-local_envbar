@@ -26,11 +26,14 @@
 namespace local_envbar;
 
 use local_envbar\local\envbarlib;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 /**
  * Unit testing class for envbar_lib
  */
+#[CoversClass(envbarlib::class)]
 final class lib_test extends \advanced_testcase {
     /**
      * Initial set up.
@@ -84,7 +87,6 @@ final class lib_test extends \advanced_testcase {
     /**
      * The env swapper feature introduced in issue #215 can cause core unit tests to fail. The setting is enablemenu is switched to
      * off for unit testing. Test that it's been switched on for these unit tests.
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_usermenu_has_been_set_to_true_in_setup(): void {
         $config = get_config('local_envbar');
@@ -96,13 +98,11 @@ final class lib_test extends \advanced_testcase {
     /**
      * Test that local_envbar_is_match() method return correct result.
      *
-     * @dataProvider get_data_for_pattern_matching
-     *
      * @param string $value A value to test on.
      * @param string  $pattern A pattern to test on.
      * @param bool $expected Expected result.
-     * @covers \local_envbar\local\envbarlib
      */
+    #[DataProvider('get_data_for_pattern_matching')]
     public function test_pattern_matching($value, $pattern, $expected): void {
         $actual = envbarlib::is_match($value, $pattern);
         $this->assertEquals($expected, $actual);
@@ -110,7 +110,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Check envbarlib::get_inject_code() works as expected.
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_inject(): void {
         global $CFG, $PAGE, $OUTPUT;
@@ -140,7 +139,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Check envbarlib::get_inject_code() bypass if we are in production environment.
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_inject_bypass(): void {
         global $CFG, $PAGE, $OUTPUT;
@@ -173,7 +171,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test is_secret_key_overridden() function.
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_is_secret_key_overridden(): void {
         global $CFG;
@@ -201,7 +198,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test get_secret_key().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_get_secret_key(): void {
         global $CFG;
@@ -220,7 +216,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test get_toggled_debug_config().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_get_toggle_debug_config(): void {
         global $CFG;
@@ -238,7 +233,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test get_debug_display_config().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_get_debug_display_config(): void {
         $this->resetAfterTest();
@@ -254,7 +248,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test get_debugging_status_string().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_get_debugging_status_string(): void {
         global $CFG;
@@ -276,7 +269,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test get_email_status_string().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_get_email_status_string(): void {
         global $CFG;
@@ -294,7 +286,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test get_debug_toggle_string().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_get_debug_toggle_string(): void {
         global $CFG;
@@ -316,7 +307,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test set_debug_config().
-     * @covers \local_envbar\local\envbarlib
      */
     public function test_set_debug_config(): void {
         global $DB;
@@ -364,8 +354,6 @@ final class lib_test extends \advanced_testcase {
 
     /**
      * Test refresh schedule
-     *
-     * @covers ::check_refresh_timestamp
      */
     public function test_check_refresh_timestamp(): void {
         global $CFG;
